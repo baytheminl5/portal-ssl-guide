@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗球 · 信息索引与资料整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f2f0;
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            color: #2b2b2b;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .page-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* hero 横幅 */
+        .hero {
+            background: linear-gradient(145deg, #e8e6e2 0%, #d6d4cf 100%);
+            border-radius: 24px;
+            padding: 3.5rem 3rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #cac8c4;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, #b8b3aa 1px, transparent 1px);
+            background-size: 8px 8px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #1f1e1b;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #9b958b;
+            padding-left: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 780px;
+            color: #3c3a36;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero .source-hint {
+            display: inline-block;
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: #6b6760;
+            border-top: 1px dashed #b8b3aa;
+            padding-top: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* 背景说明块 */
+        .context-block {
+            background: #fafaf9;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #dcdad6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .context-block h2 {
+            font-size: 1.5rem;
+            font-weight: 450;
+            margin-bottom: 1.2rem;
+            color: #2d2a25;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .context-block h2 span {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #cac5be;
+            border-radius: 50%;
+        }
+
+        .context-block p {
+            margin-bottom: 1rem;
+            text-indent: 2em;
+        }
+
+        /* 三段卡片区 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            flex: 1 1 280px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            border: 1px solid #d4d1cc;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s, transform 0.1s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 450;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e3dfda;
+            color: #2a2722;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #3b3833;
+            margin-bottom: 0.8rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #edebe7;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #55514a;
+            margin-top: 0.6rem;
+            border: 1px solid #d4d1cc;
+        }
+
+        /* 页尾访问提示 */
+        .footer-note {
+            background: #e6e3de;
+            border-radius: 18px;
+            padding: 2rem 2.5rem;
+            margin-top: 1rem;
+            border: 1px solid #cbc8c2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .footer-note .text-part {
+            flex: 2 1 300px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note .text-part p {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-note .url-badge {
+            flex: 0 0 auto;
+            background: #cfcbc4;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #b8b3aa;
+            color: #1f1e1b;
+        }
+
+        .footer-note a {
+            color: #2f2b25;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #9f9a92;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .footer-note a:hover {
+            color: #0f0e0b;
+        }
+
+        /* 响应式 */
+        @media (max-width: 720px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .hero {
+                padding: 2.2rem 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+                padding-left: 1rem;
+            }
+            .context-block {
+                padding: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .footer-note {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- HERO 横幅 -->
+    <div class="hero">
+        <h1>斗球 · 资料整理与信息索引</h1>
+        <p>从散落的文本片段与零散记录中，梳理出一条围绕“斗球”的知识线索。本页并非官方站点，而是基于公开材料所做的二次归纳与主题索引。</p>
+        <p>内容方向聚焦于术语辨析、使用语境及关联资源，旨在为有兴趣进一步了解的人提供一份结构化的参照。</p>
+        <div class="source-hint">整理编号 · 基于可获取的公开信息</div>
+    </div>
+
+    <!-- 背景说明 -->
+    <div class="context-block">
+        <h2><span></span> 背景 · 为何整理</h2>
+        <p>在信息检索过程中，“斗球”一词出现在多个不同领域的叙述里。既有传统体育项目中的战术称呼，也有部分线上社群对某项活动的非正式代称。由于缺乏统一的知识节点，导致许多零散内容难以被有效关联。</p>
+        <p>本站点尝试以资料卡片的方式，将不同语境下的“斗球”相关材料进行分栏陈列，帮助访问者快速了解该关键词的常见使用范围。所有内容均基于可查证的公开资料，不包含未经核实的推论。</p>
+    </div>
+
+    <!-- 三段自然介绍（卡片） -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>语义脉络</h3>
+            <p>在汉语体育报道中，“斗球”常出现在描述激烈对抗、球权争夺的段落里，用以强调比赛中的拼抢强度与战术缠斗。部分地方媒体或自媒体报道中，也将某类高强度攻防回合简称为“斗球时段”。</p>
+            <p>从语用来看，它并非正式体育术语，而是一种带有叙事色彩的表述方式，多见于评论性文章或赛后复盘。</p>
+            <span class="tag">语言 · 体育叙事</span>
+        </div>
+        <div class="card">
+            <h3>信息索引方向</h3>
+            <p>针对“斗球”这一关键词，目前公开的索引材料主要集中在两类：一是围绕特定赛事或社区活动产生的讨论合集，二是一些非结构化文本中出现的代称。通过交叉对比，可以梳理出相对稳定的几个使用场景。</p>
+            <p>以下列举部分可追溯的类别：赛事片段档案、用户生成内容中的指代、以及部分历史报道中的修辞用法。更完整的索引仍在持续补充中。</p>
+            <span class="tag">索引 · 分类整理</span>
+        </div>
+        <div class="card">
+            <h3>关联资源提示</h3>
+            <p>若希望直接获取与“斗球”相关的平台或资料集合，可参考以下路径：部分公开的社区归档、体育数据站点的关键词检索结果，以及综合信息门户中带有该标签的内容聚合页。</p>
+            <p>需要注意的是，不同来源对“斗球”的界定可能存在差异，建议结合具体语境判断。本站点保持中立整理视角，不预设单一解释。</p>
+            <span class="tag">资源 · 交叉参考</span>
+        </div>
+    </div>
+
+    <!-- 页尾访问提示 （自然嵌入链接，可见文本严格等于“斗球”）-->
+    <div class="footer-note">
+        <div class="text-part">
+            <p>本文档作为信息索引页，提供围绕“斗球”这一关键词的整理与背景说明。若你希望直接浏览该主题的原始信息聚合，可以访问 <a href="https://portal-ssl-douqiu.com">斗球</a> 相关内容。</p>
+            <p style="font-size: 0.9rem; color: #5b5750;">该地址指向一个外部信息站点，其内容与本页整理角度可能有所不同，建议结合自身查阅目的进行判断。</p>
+        </div>
+        <div class="url-badge">portal-ssl-douqiu.com</div>
+    </div>
+
+    <!-- 极简分隔 -->
+    <div style="margin-top: 2rem; border-top: 1px solid #dcdad6; padding-top: 0.8rem; text-align: center; font-size: 0.75rem; color: #8e8a83;">
+        <span>资料整理 · 索引页 / 非官方说明</span>
+    </div>
+
+</div>
+</body>
+</html>
